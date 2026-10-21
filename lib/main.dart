@@ -316,7 +316,7 @@ class _HomePageState extends State<HomePage> {
             Stack(
               alignment: Alignment.center,
               children: [
-                Container(width: 800, height: 150, color: const Color.fromRGBO(4, 212, 21, 1)),
+                Container(width: 800, height: 150, color: const Color.fromRGBO(4, 212, 21, 8)),
                 Container(width: 450, height: 100, color: const Color.fromARGB(255, 0, 0, 0)),
               ],
             ),
