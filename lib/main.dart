@@ -222,6 +222,19 @@ class _HomePageState extends State<HomePage> {
               ),
             ),
 
+            const Padding(
+              padding: EdgeInsets.all(42.0),
+              child: Text(
+                'HUBIERAMOS IDO A VER EL CHANFLE......',
+                style: TextStyle(
+                  color: Color.fromRGBO(4, 212, 21, 1),
+                  fontFamily: 'RobotoSlab',
+                  fontSize: 37,
+                  fontWeight: FontWeight.w400,
+                ),
+              ),
+            ),
+
             const Image(
               image: AssetImage('img/jugg.gif'),
               width: 500,
