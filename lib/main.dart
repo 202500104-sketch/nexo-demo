@@ -347,6 +347,12 @@ class SecondPage extends StatelessWidget {
               width: 650,
               height: 650,
             ),
+
+          const Image(
+              image: AssetImage('img/jugg.gif'),
+              width: 650,
+              height: 650,
+            ),
             ],
           ),
         ),
