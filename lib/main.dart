@@ -23,6 +23,23 @@ class MyApp extends StatelessWidget {
             foregroundColor: kVerdeTema,
           ),
         ),
+
+        inputDecorationTheme: const InputDecorationTheme(
+          labelStyle: TextStyle(color: kVerde),
+          floatingLabelStyle: TextStyle(color: kVerde),
+          hintStyle: TextStyle(color: Color.fromARGB(255, 0, 70, 17)),
+          prefixIconColor: kVerde,
+          suffixIconColor: kVerde,
+          enabledBorder: OutlineInputBorder(
+            borderSide: BorderSide(color: kVerde),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderSide: BorderSide(color: kVerde, width: 2),
+          ),
+          errorBorder: OutlineInputBorder(
+            borderSide: BorderSide(color: kVerde),
+          ),
+        ),
         textButtonTheme: TextButtonThemeData(
           style: TextButton.styleFrom(foregroundColor: kVerdeTema),
         ),
@@ -131,11 +148,11 @@ class _LoginScreenState extends State<LoginScreen> {
                   //user
                   TextField(
                     controller: _userController,
+                    style: const TextStyle(color: kVerde),
                     textInputAction: TextInputAction.next,
                     decoration: const InputDecoration(
                       labelText: 'Usuario',
                       prefixIcon: Icon(Icons.person_outline),
-                      border: OutlineInputBorder(),
                     ),
                   ),
                   const SizedBox(height: 16),
@@ -143,6 +160,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 //contraseña
                   TextField(
                     controller: _passController,
+                    style: const TextStyle(color: kVerde),
                     obscureText: _obscurePassword,
                     onSubmitted: (_) => _ingresar(),
                     decoration: InputDecoration(
