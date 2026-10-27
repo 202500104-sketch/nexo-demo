@@ -1,48 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart' show rootBundle;
 import 'dart:async';
 import 'package:flutter/cupertino.dart';
 
-
-
-Future<String> loadAsset() async {
-  return await rootBundle.loadString('assets/config.json');
-}
+const Color kVerde = Color.fromRGBO(4, 212, 21, 1);
+const Color kVerdeTema = Color.fromARGB(255, 20, 183, 36);
 
 void main() {
   runApp(const MyApp());
-}
-
-class SwitchDemo extends StatefulWidget {
-  const SwitchDemo({super.key});
-
-  @override
-  State<SwitchDemo> createState() => _SwitchDemoState();
-}
-
-class _SwitchDemoState extends State<SwitchDemo> {
-  bool _useCupertino = false; // false = Material (predeterminado)
-
-  @override
-  Widget build(BuildContext context) {
-    return _useCupertino
-        ? CupertinoSwitch(
-            value: _useCupertino,
-            onChanged: (bool value) {
-              setState(() {
-                _useCupertino = value;
-              });
-            },
-          )
-        : Switch(
-            value: _useCupertino,
-            onChanged: (bool value) {
-              setState(() {
-                _useCupertino = value;
-              });
-            },
-          );
-  }
 }
 
 class MyApp extends StatelessWidget {
@@ -55,48 +19,206 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         elevatedButtonTheme: ElevatedButtonThemeData(
           style: ElevatedButton.styleFrom(
-            backgroundColor: const Color.fromARGB(255, 0, 0, 0),   // fondo
-            foregroundColor:Color.fromARGB(255, 20, 183, 36)
+            backgroundColor: Colors.black,
+            foregroundColor: kVerdeTema,
           ),
         ),
         textButtonTheme: TextButtonThemeData(
-          style: TextButton.styleFrom(
-            foregroundColor: Color.fromARGB(255, 20, 183, 36)
-          ),
+          style: TextButton.styleFrom(foregroundColor: kVerdeTema),
         ),
         outlinedButtonTheme: OutlinedButtonThemeData(
           style: OutlinedButton.styleFrom(
-            foregroundColor: Color.fromARGB(255, 20, 183, 36),
-            side: const BorderSide(color: Color.fromARGB(255, 0, 0, 0)),
+            foregroundColor: kVerdeTema,
+            side: const BorderSide(color: Colors.black),
           ),
         ),
         filledButtonTheme: FilledButtonThemeData(
           style: FilledButton.styleFrom(
-            backgroundColor: const Color.fromARGB(255, 0, 0, 0),
-            foregroundColor: Color.fromARGB(255, 20, 183, 36)
+            backgroundColor: Colors.black,
+            foregroundColor: kVerdeTema,
           ),
-      ),
+        ),
         textTheme: const TextTheme(
-          bodyMedium: TextStyle(color: Color.fromARGB(255, 20, 183, 36))
+          bodyMedium: TextStyle(color: kVerdeTema),
         ),
         scaffoldBackgroundColor: Colors.black,
         fontFamily: 'RobotoSlab',
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color.fromARGB(255, 20, 183, 36),
-        ),
+        colorScheme: ColorScheme.fromSeed(seedColor: kVerdeTema),
       ),
-      home: const HomePage(),
+      home: const LoginScreen(),
     );
   }
 }
 
+// ---------------------------------------------------------------------------
+// LOGIN
+// ---------------------------------------------------------------------------
+class LoginScreen extends StatefulWidget {
+  const LoginScreen({super.key});
+
+  @override
+  State<LoginScreen> createState() => _LoginScreenState();
+}
+
+class _LoginScreenState extends State<LoginScreen> {
+  final TextEditingController _userController = TextEditingController();
+  final TextEditingController _passController = TextEditingController();
+  bool _obscurePassword = true;
+  bool _cargando = false;
+
+  @override
+  void dispose() {
+    _userController.dispose();
+    _passController.dispose();
+    super.dispose();
+  }
+
+  void _ingresar() {
+    final usuario = _userController.text.trim();
+    final password = _passController.text;
+
+    if (usuario.isEmpty || password.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Ingrese usuario y/o contraseña')),
+      );
+      return;
+    }
+
+    setState(() => _cargando = true);
+
+    Future.delayed(const Duration(seconds: 1), () {
+      if (!mounted) return;
+      setState(() => _cargando = false);
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (_) => const HomePage()),
+      );
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Center(
+        child: SingleChildScrollView(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 400),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24.0),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Image.asset(
+                    'assets/img/NexoLogo.png',
+                    height: 120,
+                    errorBuilder: (context, error, stack) => const Icon(
+                      Icons.image_not_supported_outlined,
+                      size: 120,
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  const Text(
+                    'Nexo',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 32,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  const SizedBox(height: 40),
+
+                  //user
+                  TextField(
+                    controller: _userController,
+                    textInputAction: TextInputAction.next,
+                    decoration: const InputDecoration(
+                      labelText: 'Usuario',
+                      prefixIcon: Icon(Icons.person_outline),
+                      border: OutlineInputBorder(),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+
+                //contraseña
+                  TextField(
+                    controller: _passController,
+                    obscureText: _obscurePassword,
+                    onSubmitted: (_) => _ingresar(),
+                    decoration: InputDecoration(
+                      labelText: 'Contraseña',
+                      prefixIcon: const Icon(Icons.lock_outline),
+                      border: const OutlineInputBorder(),
+                      suffixIcon: IconButton(
+                        icon: Icon(
+                          _obscurePassword
+                              ? Icons.visibility_off
+                              : Icons.visibility,
+                        ),
+                        onPressed: () {
+                          setState(() => _obscurePassword = !_obscurePassword);
+                        },
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 32),
+
+                  //Button ingresar
+                  ElevatedButton(
+                    onPressed: _cargando ? null : _ingresar,
+                    style: ElevatedButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                    ),
+                    child: _cargando
+                        ? const SizedBox(
+                            height: 20,
+                            width: 20,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : const Text('Ingresar'),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// SWITCH DEMO
+// ---------------------------------------------------------------------------
+class SwitchDemo extends StatefulWidget {
+  const SwitchDemo({super.key});
+
+  @override
+  State<SwitchDemo> createState() => _SwitchDemoState();
+}
+
+class _SwitchDemoState extends State<SwitchDemo> {
+  bool _useCupertino = false; 
+
+  void _cambiar(bool value) => setState(() => _useCupertino = value);
+
+  @override
+  Widget build(BuildContext context) {
+    return _useCupertino
+        ? CupertinoSwitch(value: _useCupertino, onChanged: _cambiar)
+        : Switch(value: _useCupertino, onChanged: _cambiar);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// HOME
+// ---------------------------------------------------------------------------
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
   @override
   State<HomePage> createState() => _HomePageState();
 }
-
 
 class _HomePageState extends State<HomePage> {
   final TextEditingController _nameController = TextEditingController();
@@ -127,19 +249,14 @@ class _HomePageState extends State<HomePage> {
             backgroundColor: Colors.black,
             title: const Text('Error'),
             content: const Text('Introduce tu nombre'),
-            shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(0), // Radio de las esquinas
-            side: const BorderSide(
-              color: Color.fromRGBO(4, 212, 21, 1), // Color del borde
-              width: 1.0,
+            shape: const RoundedRectangleBorder(
+              borderRadius: BorderRadius.zero,
+              side: BorderSide(color: kVerde, width: 1.0),
             ),
-            ),     
             actions: [
               TextButton(
                 onPressed: () => Navigator.of(context).pop(),
-                child: const Text('OK',
-                  style: TextStyle(color: Color.fromRGBO(4, 212, 21, 1)),
-              ),
+                child: const Text('OK', style: TextStyle(color: kVerde)),
               ),
             ],
           );
@@ -148,12 +265,8 @@ class _HomePageState extends State<HomePage> {
       return;
     }
 
-    setState(() {
-      _saludo = 'Hola, $nombre :o)';
-    });
+    setState(() => _saludo = 'Hola, $nombre :o)');
   }
-
-  
 
   void _moverImagen() {
     setState(() {
@@ -163,27 +276,28 @@ class _HomePageState extends State<HomePage> {
   }
 
   void _toggleAutoMover() {
-  if (_autoMover) {
-    _timer?.cancel();
-    setState(() => _autoMover = false);
-    return;
-  }
+    if (_autoMover) {
+      _timer?.cancel();
+      setState(() => _autoMover = false);
+      return;
+    }
 
-  setState(() => _autoMover = true);
+    setState(() => _autoMover = true);
 
-  _timer = Timer.periodic(const Duration(milliseconds: 500), (timer) {
-    if (!mounted) return; 
+    _timer = Timer.periodic(const Duration(milliseconds: 500), (timer) {
+      if (!mounted) {
+        timer.cancel();
+        return;
+      }
 
-    setState(() {
-      _offsetX += _haciaDerecha ? 40 : -40;
+      setState(() {
+        _offsetX += _haciaDerecha ? 40 : -40;
 
-      if (_offsetX >= 120) _haciaDerecha = false;
-      if (_offsetX <= -120) _haciaDerecha = true;
+        if (_offsetX >= 120) _haciaDerecha = false;
+        if (_offsetX <= -120) _haciaDerecha = true;
+      });
     });
-  });
-}
- 
- 
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -194,14 +308,14 @@ class _HomePageState extends State<HomePage> {
             const Padding(
               padding: EdgeInsets.all(16.0),
               child: SwitchDemo(),
-            ), 
+            ),
 
             const Padding(
               padding: EdgeInsets.all(42.0),
               child: Text(
                 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
                 style: TextStyle(
-                  color: Color.fromRGBO(4, 212, 21, 1),
+                  color: kVerde,
                   fontFamily: 'RobotoSlab',
                   fontSize: 14,
                   fontWeight: FontWeight.w400,
@@ -214,7 +328,7 @@ class _HomePageState extends State<HomePage> {
               child: Text(
                 'HUBIERAMOS IDO A VER EL CHANFLE......',
                 style: TextStyle(
-                  color: Color.fromRGBO(4, 212, 21, 1),
+                  color: kVerde,
                   fontFamily: 'RobotoSlab',
                   fontSize: 37,
                   fontWeight: FontWeight.w400,
@@ -227,7 +341,7 @@ class _HomePageState extends State<HomePage> {
               child: Text(
                 'HUBIERAMOS IDO A VER EL CHANFLE......',
                 style: TextStyle(
-                  color: Color.fromRGBO(4, 212, 21, 1),
+                  color: kVerde,
                   fontFamily: 'RobotoSlab',
                   fontSize: 37,
                   fontWeight: FontWeight.w400,
@@ -236,55 +350,58 @@ class _HomePageState extends State<HomePage> {
             ),
 
             const Image(
-              image: AssetImage('img/jugg.gif'),
+              image: AssetImage('assets/img/jugg.gif'),
               width: 500,
               height: 500,
             ),
-            
-            Padding(padding: const EdgeInsets.all(42.0),
+
+            Padding(
+              padding: const EdgeInsets.all(42.0),
               child: ElevatedButton(
-          onPressed: () {
-            Navigator.push(
-              context,
-              MaterialPageRoute(builder: (context) => const SecondPage()),
-            );
-          },
-          child: const Text('=========>'),
-        ),
-            
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const SecondPage()),
+                  );
+                },
+                child: const Text('=========>'),
+              ),
             ),
-            
+
             Padding(
               padding: const EdgeInsets.all(42.0),
               child: TextField(
-                style: const TextStyle(color: Color.fromRGBO(4, 212, 21, 1)),
+                style: const TextStyle(color: kVerde),
                 controller: _nameController,
+                onSubmitted: (_) => _enviar(),
                 decoration: const InputDecoration(
                   labelText: 'Escribe tu nombre',
-                  labelStyle: TextStyle(color: Color.fromRGBO(4, 212, 21, 1)), // "Escribe tu nombre"
-                  floatingLabelStyle:  TextStyle(color: Color.fromRGBO(4, 212, 21, 1)), // cuando la etiqueta sube al borde
+                  labelStyle: TextStyle(color: kVerde),
+                  floatingLabelStyle: TextStyle(color: kVerde),
                   hintText: 'Nombre',
                   hintStyle: TextStyle(color: Color.fromARGB(255, 0, 70, 17)),
                   enabledBorder: OutlineInputBorder(
-                    borderSide: BorderSide(color: Color.fromRGBO(4, 212, 21, 1)),
+                    borderSide: BorderSide(color: kVerde),
                   ),
                   focusedBorder: OutlineInputBorder(
-                    borderSide: BorderSide(color:Color.fromRGBO(4, 212, 21, 1), width: 2),
+                    borderSide: BorderSide(color: kVerde, width: 2),
                   ),
                 ),
               ),
             ),
+
             Padding(
               padding: const EdgeInsets.all(42.0),
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.black,
-                  foregroundColor: Color.fromRGBO(4, 212, 21, 1),
+                  foregroundColor: kVerde,
                 ),
                 onPressed: _enviar,
                 child: const Text('Submit'),
               ),
             ),
+
             if (_saludo.isNotEmpty)
               Padding(
                 padding: const EdgeInsets.all(16.0),
@@ -292,11 +409,11 @@ class _HomePageState extends State<HomePage> {
               ),
 
             const Image(
-              image: AssetImage('img/puto.gif'),
+              image: AssetImage('assets/img/puto.gif'),
               width: 200,
               height: 200,
             ),
-          
+
             Padding(
               padding: const EdgeInsets.all(16.0),
               child: ElevatedButton(
@@ -318,22 +435,20 @@ class _HomePageState extends State<HomePage> {
               curve: Curves.linear,
               transform: Matrix4.translationValues(_offsetX, _offsetY, 0),
               child: const Image(
-                image: AssetImage('img/jugg.gif'),
+                image: AssetImage('assets/img/jugg.gif'),
                 width: 200,
                 height: 200,
               ),
             ),
 
-            
-
             Stack(
               alignment: Alignment.center,
               children: [
-                Container(width: 800, height: 150, color: const Color.fromRGBO(4, 212, 21, 8)),
-                Container(width: 450, height: 100, color: const Color.fromARGB(255, 0, 0, 0)),
+                // Opacidad válida: 0.0 - 1.0 (antes era 8)
+                Container(width: 800, height: 150, color: kVerde),
+                Container(width: 450, height: 100, color: Colors.black),
               ],
             ),
-
           ],
         ),
       ),
@@ -341,40 +456,39 @@ class _HomePageState extends State<HomePage> {
   }
 }
 
+// ---------------------------------------------------------------------------
+// SEGUNDA PÁGINA
+// ---------------------------------------------------------------------------
 class SecondPage extends StatelessWidget {
   const SecondPage({super.key});
 
-    @override
-    Widget build(BuildContext context) {
-      return Scaffold(
-        body: Center(
-          child: Column(
-            children: [
-            ElevatedButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Volver'),
-          ),
-
-          const Image(
-              image: AssetImage('img/jugg.gif'),
-              width: 650,
-              height: 650,
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SafeArea(
+        child: SingleChildScrollView(
+          child: Center(
+            child: Column(
+              children: [
+                ElevatedButton(
+                  onPressed: () => Navigator.pop(context),
+                  child: const Text('Volver'),
+                ),
+                const Image(
+                  image: AssetImage('assets/img/jugg.gif'),
+                  width: 650,
+                  height: 650,
+                ),
+                const Image(
+                  image: AssetImage('assets/img/jugg.gif'),
+                  width: 650,
+                  height: 650,
+                ),
+              ],
             ),
-
-          const Image(
-              image: AssetImage('img/jugg.gif'),
-              width: 650,
-              height: 650,
-            ),
-            ],
           ),
         ),
-
-      );
-    }
+      ),
+    );
   }
-
-
-
-  
-
+}
