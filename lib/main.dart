@@ -1,11 +1,24 @@
 import 'package:flutter/material.dart';
 import 'dart:async';
 import 'package:flutter/cupertino.dart';
+import 'package:bcrypt/bcrypt.dart';
+
 
 const Color kVerde = Color.fromRGBO(4, 212, 21, 1);
 const Color kVerdeTema = Color.fromARGB(255, 20, 183, 36);
 
+const _kUsername = 'admin';
+const String _kPasswordHash =
+    r'$2a$12$JIvwmpT5lDF3/92kHbGzKuB0Oq5lCS/JRH25Op1pURMndjXfIH28C';
+
 void main() {
+  debugPrint(
+    BCrypt.hashpw(
+      "soygay",
+      BCrypt.gensalt()
+    )
+  );
+  
   runApp(const MyApp());
 }
 
@@ -90,7 +103,7 @@ class _LoginScreenState extends State<LoginScreen> {
     super.dispose();
   }
 
-  void _ingresar() {
+  Future<void> _ingresar() async {
     final usuario = _userController.text.trim();
     final password = _passController.text;
 
@@ -103,15 +116,47 @@ class _LoginScreenState extends State<LoginScreen> {
 
     setState(() => _cargando = true);
 
-    Future.delayed(const Duration(seconds: 1), () {
-      if (!mounted) return;
-      setState(() => _cargando = false);
+    await Future.delayed(const Duration(milliseconds: 50));
+
+    final userOk = usuario == _kUsername;
+    final passOk = BCrypt.checkpw(password, _kPasswordHash);
+
+    if (!mounted) return;
+    setState(() => _cargando = false);
+
+    if (userOk && passOk) {
       Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (_) => const HomePage()),
+        context, 
+        MaterialPageRoute(builder: (_) => const HomePage())
       );
-    });
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Usuario y/o contraseña incorrectos...")),
+      );
+    }
   }
+
+    Widget _campo(String etiqueta, Widget campo) {
+  return Row(
+    crossAxisAlignment: CrossAxisAlignment.center,
+    children: [
+      SizedBox(
+        width: 105, // mismo ancho para que los dos campos queden alineados
+        child: Text(
+          '$etiqueta:',
+          style: const TextStyle(
+            color: kVerde,
+            fontSize: 14,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      ),
+      const SizedBox(width: 8),
+      Expanded(child: campo),
+    ],
+  );
+}
+
 
   @override
   Widget build(BuildContext context) {
@@ -146,36 +191,43 @@ class _LoginScreenState extends State<LoginScreen> {
                   const SizedBox(height: 40),
 
                   //user
-                  TextField(
-                    controller: _userController,
-                    style: const TextStyle(color: kVerde),
-                    textInputAction: TextInputAction.next,
-                    decoration: const InputDecoration(
-                      labelText: 'Usuario',
-                      prefixIcon: Icon(Icons.person_outline),
+                  _campo(
+                    'Usuario',
+                    TextField(
+                      controller: _userController,
+                      textInputAction: TextInputAction.next,
+                      style: const TextStyle(color: kVerde),
+                      decoration: const InputDecoration(
+                        hintText: 'Ingrese su usuario',
+                        prefixIcon: Icon(Icons.person_outline),
+                      ),
                     ),
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 20),
 
                 //contraseña
-                  TextField(
-                    controller: _passController,
-                    style: const TextStyle(color: kVerde),
-                    obscureText: _obscurePassword,
-                    onSubmitted: (_) => _ingresar(),
-                    decoration: InputDecoration(
-                      labelText: 'Contraseña',
-                      prefixIcon: const Icon(Icons.lock_outline),
-                      border: const OutlineInputBorder(),
-                      suffixIcon: IconButton(
-                        icon: Icon(
-                          _obscurePassword
-                              ? Icons.visibility_off
-                              : Icons.visibility,
+                  _campo(
+                    'Contraseña',
+                    TextField(
+                      controller: _passController,
+                      obscureText: _obscurePassword,
+                      onSubmitted: (_) => _ingresar(),
+                      style: const TextStyle(color: kVerde),
+                      cursorColor: kVerde,
+                      decoration: InputDecoration(
+                        hintText: 'Ingresa tu contraseña',
+                        prefixIcon: const Icon(Icons.lock_outline),
+                        suffixIcon: IconButton(
+                          icon: Icon(
+                            _obscurePassword
+                                ? Icons.visibility_off
+                                : Icons.visibility,
+                          ),
+                          onPressed: () {
+                            setState(
+                                () => _obscurePassword = !_obscurePassword);
+                          },
                         ),
-                        onPressed: () {
-                          setState(() => _obscurePassword = !_obscurePassword);
-                        },
                       ),
                     ),
                   ),
