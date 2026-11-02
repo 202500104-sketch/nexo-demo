@@ -57,6 +57,9 @@ class UserRepository {
 
   //DELETE
   Future<bool> eliminar(String username) async {
+    if (username == 'admin') {
+      throw Exception('No se puede eliminar el usuario admin');
+    }
     final users = await _leer();
     final antes = users.length;
     users.removeWhere((u) => u.username == username);
