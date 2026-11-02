@@ -26,11 +26,12 @@ Future<void> main() async {
   }
   debugPrint('Usuarios: ${(await repo.obtenerTodos()).map((u) => u.toJson())}');
 
-  runApp(const MyApp());
+  runApp(MyApp(repo: repo));
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  final UserRepository repo;
+  const MyApp({super.key, required this.repo});
 
   @override
   Widget build(BuildContext context) {
@@ -82,7 +83,7 @@ class MyApp extends StatelessWidget {
         fontFamily: 'RobotoSlab',
         colorScheme: ColorScheme.fromSeed(seedColor: kVerdeTema),
       ),
-      home: const LoginScreen(),
+      home: LoginScreen(repo: repo),
     );
   }
 }
@@ -91,7 +92,7 @@ class MyApp extends StatelessWidget {
 // LOGIN
 // ---------------------------------------------------------------------------
 class LoginScreen extends StatefulWidget {
-  const LoginScreen({super.key});
+  const LoginScreen({super.key, required UserRepository repo});
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
