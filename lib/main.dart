@@ -133,7 +133,7 @@ class _LoginScreenState extends State<LoginScreen> {
     if (ok) {
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (_) => const HomePage())
+        MaterialPageRoute(builder: (_) => HomePage(repo: widget.repo))
       );
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -289,7 +289,7 @@ class _SwitchDemoState extends State<SwitchDemo> {
 // HOME
 // ---------------------------------------------------------------------------
 class HomePage extends StatefulWidget {
-  const HomePage({super.key});
+  const HomePage({super.key, required UserRepository repo});
 
   @override
   State<HomePage> createState() => _HomePageState();
