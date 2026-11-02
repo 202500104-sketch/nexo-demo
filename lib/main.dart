@@ -9,9 +9,6 @@ import 'model/user.dart';
 const Color kVerde = Color.fromRGBO(4, 212, 21, 1);
 const Color kVerdeTema = Color.fromARGB(255, 20, 183, 36);
 
-const _kUsername = 'admin';
-const String _kPasswordHash =
-    r'$2a$12$JIvwmpT5lDF3/92kHbGzKuB0Oq5lCS/JRH25Op1pURMndjXfIH28C';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -127,15 +124,15 @@ class _LoginScreenState extends State<LoginScreen> {
 
     await Future.delayed(const Duration(milliseconds: 50));
 
-    final userOk = usuario == _kUsername;
-    final passOk = BCrypt.checkpw(password, _kPasswordHash);
+    final user = await widget.repo.obtenerPorUsername(usuario);
+    final ok = user != null && BCrypt.checkpw(password, user.passwordHash);
 
     if (!mounted) return;
     setState(() => _cargando = false);
 
-    if (userOk && passOk) {
+    if (ok) {
       Navigator.pushReplacement(
-        context, 
+        context,
         MaterialPageRoute(builder: (_) => const HomePage())
       );
     } else {
