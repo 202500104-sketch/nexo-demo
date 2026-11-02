@@ -9,12 +9,6 @@ class User {
     this.rango = 'usuario',
   });
 
-    static User fromJson(json) => User(
-      username: json['username'],
-      passwordHash: json['passwordHash'],
-      rango: json['rango'],
-    );
-
     // método de JSON a objeto
   factory User.fromJson(Map<String, dynamic> json) => User(
         username: json['username'] as String,
