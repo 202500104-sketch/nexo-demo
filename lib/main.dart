@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'dart:async';
 import 'package:flutter/cupertino.dart';
 import 'package:bcrypt/bcrypt.dart';
+import 'model/user_repository.dart';
+import 'model/user.dart';
 
 
 const Color kVerde = Color.fromRGBO(4, 212, 21, 1);
@@ -11,14 +13,19 @@ const _kUsername = 'admin';
 const String _kPasswordHash =
     r'$2a$12$JIvwmpT5lDF3/92kHbGzKuB0Oq5lCS/JRH25Op1pURMndjXfIH28C';
 
-void main() {
-  debugPrint(
-    BCrypt.hashpw(
-      "soygay",
-      BCrypt.gensalt()
-    )
-  );
-  
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  final repo = UserRepository();
+  if (await repo.obtenerPorUsername('admin') == null) {
+    await repo.crear(User(
+      username: 'admin',
+      passwordHash: BCrypt.hashpw('soygay', BCrypt.gensalt()),
+      rango: 'admin',
+    ));
+  }
+  debugPrint('Usuarios: ${(await repo.obtenerTodos()).map((u) => u.toJson())}');
+
   runApp(const MyApp());
 }
 
@@ -156,7 +163,6 @@ class _LoginScreenState extends State<LoginScreen> {
     ],
   );
 }
-
 
   @override
   Widget build(BuildContext context) {
