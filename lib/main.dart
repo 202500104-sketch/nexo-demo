@@ -92,7 +92,8 @@ class MyApp extends StatelessWidget {
 // LOGIN
 // ---------------------------------------------------------------------------
 class LoginScreen extends StatefulWidget {
-  const LoginScreen({super.key, required UserRepository repo});
+  final UserRepository repo;
+  const LoginScreen({super.key, required this.repo});
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
