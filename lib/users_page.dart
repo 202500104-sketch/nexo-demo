@@ -24,9 +24,18 @@ class _UsersPageState extends State<UsersPage> {
   }
 
   Future<void> _eliminar(String username) async {
+  try {
     await widget.repo.eliminar(username);
     _recargar();
+  } catch (e) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(e.toString().replaceFirst('Exception: ', '')),
+      ),
+    );
   }
+}
 
   @override
   Widget build(BuildContext context) {
