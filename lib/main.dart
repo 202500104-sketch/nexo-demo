@@ -1,29 +1,33 @@
 import 'package:flutter/material.dart';
 import 'dart:async';
 import 'package:flutter/cupertino.dart';
-import 'package:bcrypt/bcrypt.dart';
-
+import 'package:path/path.dart' show join;
+import 'package:sqflite/sqflite.dart';
+import 'data/usuario_dao.dart';
 
 const Color kVerde = Color.fromRGBO(4, 212, 21, 1);
 const Color kVerdeTema = Color.fromARGB(255, 20, 183, 36);
 
-const _kUsername = 'admin';
-const String _kPasswordHash =
-    r'$2a$12$JIvwmpT5lDF3/92kHbGzKuB0Oq5lCS/JRH25Op1pURMndjXfIH28C';
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
 
-void main() {
-  debugPrint(
-    BCrypt.hashpw(
-      "soygay",
-      BCrypt.gensalt()
-    )
+  final db = await openDatabase(
+    join(await getDatabasesPath(), 'nexo.db'),
+    version: 1,
+    onCreate: (db, v) => db.execute(createUsuariosTable),
   );
-  
-  runApp(const MyApp());
+
+  final dao = UsuarioDao(db);
+  try {
+    await dao.registrar('admin', 'soygay', rango: 'admin');
+  } catch (_) {}
+
+  runApp(MyApp(dao: dao));
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  final UsuarioDao dao;
+  const MyApp({super.key, required this.dao});
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +40,6 @@ class MyApp extends StatelessWidget {
             foregroundColor: kVerdeTema,
           ),
         ),
-
         inputDecorationTheme: const InputDecorationTheme(
           labelStyle: TextStyle(color: kVerde),
           floatingLabelStyle: TextStyle(color: kVerde),
@@ -75,16 +78,19 @@ class MyApp extends StatelessWidget {
         fontFamily: 'RobotoSlab',
         colorScheme: ColorScheme.fromSeed(seedColor: kVerdeTema),
       ),
-      home: const LoginScreen(),
+      home: LoginScreen(dao: dao),
     );
   }
 }
+
+
 
 // ---------------------------------------------------------------------------
 // LOGIN
 // ---------------------------------------------------------------------------
 class LoginScreen extends StatefulWidget {
-  const LoginScreen({super.key});
+  final UsuarioDao dao;
+  const LoginScreen({super.key, required this.dao});
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -116,47 +122,46 @@ class _LoginScreenState extends State<LoginScreen> {
 
     setState(() => _cargando = true);
 
+    
     await Future.delayed(const Duration(milliseconds: 50));
 
-    final userOk = usuario == _kUsername;
-    final passOk = BCrypt.checkpw(password, _kPasswordHash);
+    final rango = await widget.dao.login(usuario, password);
 
     if (!mounted) return;
     setState(() => _cargando = false);
 
-    if (userOk && passOk) {
+    if (rango != null) {
       Navigator.pushReplacement(
-        context, 
-        MaterialPageRoute(builder: (_) => const HomePage())
+        context,
+        MaterialPageRoute(builder: (_) => HomePage(esAdmin: rango == 'admin')),
       );
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("Usuario y/o contraseña incorrectos...")),
+        const SnackBar(content: Text('Usuario y/o contraseña incorrectos...')),
       );
     }
-  }
+  } 
 
-    Widget _campo(String etiqueta, Widget campo) {
-  return Row(
-    crossAxisAlignment: CrossAxisAlignment.center,
-    children: [
-      SizedBox(
-        width: 105, // mismo ancho para que los dos campos queden alineados
-        child: Text(
-          '$etiqueta:',
-          style: const TextStyle(
-            color: kVerde,
-            fontSize: 14,
-            fontWeight: FontWeight.w600,
+  Widget _campo(String etiqueta, Widget campo) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        SizedBox(
+          width: 105,
+          child: Text(
+            '$etiqueta:',
+            style: const TextStyle(
+              color: kVerde,
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+            ),
           ),
         ),
-      ),
-      const SizedBox(width: 8),
-      Expanded(child: campo),
-    ],
-  );
-}
-
+        const SizedBox(width: 8),
+        Expanded(child: campo),
+      ],
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -205,7 +210,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   const SizedBox(height: 20),
 
-                //contraseña
+                  //contraseña
                   _campo(
                     'Contraseña',
                     TextField(
@@ -247,6 +252,26 @@ class _LoginScreenState extends State<LoginScreen> {
                           )
                         : const Text('Ingresar'),
                   ),
+
+                  Text(
+                    "----------- No tengo cuenta -----------",
+                    textAlign: TextAlign.center,
+                  ),
+
+                  //Registrarse
+                  ElevatedButton(
+                    onPressed: _cargando ? null : _ingresar,
+                    style: ElevatedButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                    ),
+                    child: _cargando
+                        ? const SizedBox(
+                            height: 20,
+                            width: 20,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : const Text('Registrarse'),
+                  ),
                 ],
               ),
             ),
@@ -268,7 +293,7 @@ class SwitchDemo extends StatefulWidget {
 }
 
 class _SwitchDemoState extends State<SwitchDemo> {
-  bool _useCupertino = false; 
+  bool _useCupertino = false;
 
   void _cambiar(bool value) => setState(() => _useCupertino = value);
 
@@ -284,7 +309,8 @@ class _SwitchDemoState extends State<SwitchDemo> {
 // HOME
 // ---------------------------------------------------------------------------
 class HomePage extends StatefulWidget {
-  const HomePage({super.key});
+  final bool esAdmin;
+  const HomePage({super.key, this.esAdmin = false});
 
   @override
   State<HomePage> createState() => _HomePageState();
@@ -379,6 +405,16 @@ class _HomePageState extends State<HomePage> {
               padding: EdgeInsets.all(16.0),
               child: SwitchDemo(),
             ),
+
+            // Solo visible para administradores
+            if (widget.esAdmin)
+              Padding(
+                padding: const EdgeInsets.all(16.0),
+                child: ElevatedButton(
+                  onPressed: () {},
+                  child: const Text('Gestionar usuarios'),
+                ),
+              ),
 
             const Padding(
               padding: EdgeInsets.all(42.0),
@@ -514,7 +550,6 @@ class _HomePageState extends State<HomePage> {
             Stack(
               alignment: Alignment.center,
               children: [
-                // Opacidad válida: 0.0 - 1.0 (antes era 8)
                 Container(width: 800, height: 150, color: kVerde),
                 Container(width: 450, height: 100, color: Colors.black),
               ],
