@@ -21,8 +21,10 @@ class _UsersPageState extends State<UsersPage> {
   }
 
   void _recargar() {
-    setState(() => _users = widget.repo.obtenerTodos());
-  }
+  setState(() {
+    _users = widget.repo.obtenerTodos();
+  });
+}
 
   void _mostrarError(Object e) {
     if (!mounted) return;
