@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'dart:async';
 import 'package:flutter/cupertino.dart';
 import 'package:bcrypt/bcrypt.dart';
+import 'package:nexo_application/users_page.dart';
 import 'model/user_repository.dart';
 import 'model/user.dart';
 
@@ -289,7 +290,9 @@ class _SwitchDemoState extends State<SwitchDemo> {
 // HOME
 // ---------------------------------------------------------------------------
 class HomePage extends StatefulWidget {
-  const HomePage({super.key, required UserRepository repo});
+  final UserRepository repo;
+
+  const HomePage({super.key, required this.repo});
 
   @override
   State<HomePage> createState() => _HomePageState();
@@ -441,6 +444,14 @@ class _HomePageState extends State<HomePage> {
                 },
                 child: const Text('=========>'),
               ),
+            ),
+
+            ElevatedButton(
+              onPressed: () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => UsersPage(repo: widget.repo)),
+              ),
+              child: const Text('Gestionar usuarios'),
             ),
 
             Padding(
