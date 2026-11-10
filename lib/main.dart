@@ -6,6 +6,7 @@ import 'package:nexo_application/barra_nav.dart';
 import 'package:nexo_application/users_page.dart';
 import 'model/user_repository.dart';
 import 'model/user.dart';
+import 'register_screen.dart';
 
 
 const Color kVerde = Color.fromRGBO(4, 212, 21, 1);
@@ -253,6 +254,18 @@ class _LoginScreenState extends State<LoginScreen> {
                             child: CircularProgressIndicator(strokeWidth: 2),
                           )
                         : const Text('Ingresar'),
+                  ),
+                  const SizedBox(height: 16),
+                  TextButton(
+                    onPressed: _cargando
+                        ? null
+                        : () => Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => RegisterScreen(repo: widget.repo),
+                              ),
+                            ),
+                    child: const Text('¿No tienes cuenta? Regístrate'),
                   ),
                 ],
               ),
