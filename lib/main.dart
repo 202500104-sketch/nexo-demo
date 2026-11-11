@@ -7,6 +7,7 @@ import 'package:nexo_application/users_page.dart';
 import 'model/user_repository.dart';
 import 'model/user.dart';
 import 'register_screen.dart';
+import 'contador.dart';
 
 
 const Color kVerde = Color.fromRGBO(4, 212, 21, 1);
@@ -529,6 +530,11 @@ class _HomePageState extends State<HomePage> {
                 onPressed: _toggleAutoMover,
                 child: Text(_autoMover ? 'ya parale' : 'Camina hijo'),
               ),
+            ),
+
+            const Padding(
+              padding: EdgeInsets.all(24.0),
+              child: ContadorGiratorio(),
             ),
 
             AnimatedContainer(
