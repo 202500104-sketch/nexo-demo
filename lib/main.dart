@@ -394,7 +394,7 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Nexo')),
+      appBar: AppBar(title: const Text('Nexo V2')),
       drawer: Drawer(
         child: ListView(
           padding: EdgeInsets.zero,
