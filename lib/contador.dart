@@ -1,30 +1,21 @@
 import 'package:flutter/material.dart';
 
-class ContadorGiratorio extends StatefulWidget {
-  const ContadorGiratorio({super.key});
+class FiguraGiratoria extends StatefulWidget {
+  const FiguraGiratoria({super.key});
 
   @override
-  State<ContadorGiratorio> createState() => _ContadorGiratorioState();
+  State<FiguraGiratoria> createState() => _FiguraGiratoriaState();
 }
 
-class _ContadorGiratorioState extends State<ContadorGiratorio> {
-  int _contador = 0;
+class _FiguraGiratoriaState extends State<FiguraGiratoria> {
+  double _vueltas = 0;
+  int _eventos = 0; 
 
-  void _sumar() {
-    setState(() {
-      _contador++;
-    });
-  }
 
-  void _restar() {
+  void _girar(double vueltas) {
     setState(() {
-      _contador--;
-    });
-  }
-
-  void _reiniciar() {
-    setState(() {
-      _contador = 0;
+      _vueltas += vueltas;
+      _eventos++;
     });
   }
 
@@ -35,43 +26,46 @@ class _ContadorGiratorioState extends State<ContadorGiratorio> {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        AnimatedRotation(
-          turns: _contador / 8,
-          duration: const Duration(milliseconds: 400),
-          curve: Curves.easeInOut,
-          child: Image.asset(
-            'assets/img/cagada.gif',
-            width: 150,
-            height: 150,
-            errorBuilder: (context, error, stack) =>
-                Icon(Icons.image_not_supported_outlined, size: 150, color: color),
+        GestureDetector(
+          onTap: () => _girar(1 / 8), 
+          onDoubleTap: () => _girar(-1 / 4), 
+          onLongPress: () => _girar(1), 
+          onHorizontalDragUpdate: (d) => _girar(d.delta.dx / 400), 
+          child: AnimatedRotation(
+            turns: _vueltas,
+            duration: const Duration(milliseconds: 300),
+            curve: Curves.easeOut,
+            child: SizedBox(
+              width: 180,
+              height: 100,
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  
+                  ClipOval(
+                    child: Container(width: 180, height: 100, color: color),
+                  ),
+                  
+                  Positioned(
+                    right: 20,
+                    child: Container(
+                      width: 14,
+                      height: 14,
+                      decoration: const BoxDecoration(
+                        color: Colors.black,
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ),
         ),
         const SizedBox(height: 16),
         Text(
-          'Giros: $_contador',
-          style: TextStyle(color: color, fontSize: 24),
-        ),
-        const SizedBox(height: 8),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            IconButton(
-              icon: Icon(Icons.rotate_left, color: color),
-              tooltip: 'pa la izquierda',
-              onPressed: _restar,
-            ),
-            IconButton(
-              icon: Icon(Icons.refresh, color: color),
-              tooltip: 'Reiniciar',
-              onPressed: _reiniciar,
-            ),
-            IconButton(
-              icon: Icon(Icons.rotate_right, color: color),
-              tooltip: 'pa la derecha',
-              onPressed: _sumar,
-            ),
-          ],
+          'Eventos: $_eventos',
+          style: TextStyle(color: color, fontSize: 20),
         ),
       ],
     );

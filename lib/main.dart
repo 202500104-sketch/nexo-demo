@@ -395,6 +395,50 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(title: const Text('Nexo')),
+      drawer: Drawer(
+        child: ListView(
+          padding: EdgeInsets.zero,
+          children: [
+            const DrawerHeader(decoration: BoxDecoration(color: Color.fromARGB(255, 20, 183, 36)),
+            child: Text('Nexo',
+              style: TextStyle(color: Colors.white, fontSize: 24),
+              ),
+            ),
+            ListTile(
+              leading: const Icon(Icons.home),
+              title: const Text('Inicio'),
+              onTap: () {
+                Navigator.pop(context);
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.person),
+              title: const Text('Perfil'),
+              onTap: () {
+                Navigator.pop(context);
+              },
+            ),
+
+            ListTile(
+              leading: const Icon(Icons.settings),
+              title: const Text('Configuracion'),
+              onTap: () {
+                Navigator.pop(context);
+              },
+            ),
+
+            const Divider(),
+            ListTile(
+              leading: const Icon(Icons.logout),
+              title: const Text('cerrar sesion'),
+              onTap: (){
+                Navigator.pop(context);
+              },
+            )
+          ],
+        ),
+      ),
       bottomNavigationBar: const BarraNavegacion(),
       body: SingleChildScrollView(
         child: Column(
@@ -532,9 +576,9 @@ class _HomePageState extends State<HomePage> {
               ),
             ),
 
-            const Padding(
+            Padding(
               padding: EdgeInsets.all(24.0),
-              child: ContadorGiratorio(),
+              child: FiguraGiratoria(),
             ),
 
             AnimatedContainer(
