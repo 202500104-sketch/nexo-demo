@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'dart:async';
 import 'package:flutter/cupertino.dart';
 import 'package:bcrypt/bcrypt.dart';
-import 'package:nexo_application/barra_nav.dart';
 import 'package:nexo_application/users_page.dart';
 import 'model/user_repository.dart';
 import 'model/user.dart';
@@ -395,7 +394,7 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Nexo')),
+      appBar: AppBar(title: const Text('Nexo V2')),
       drawer: Drawer(
         child: ListView(
           padding: EdgeInsets.zero,
@@ -439,7 +438,6 @@ class _HomePageState extends State<HomePage> {
           ],
         ),
       ),
-      bottomNavigationBar: const BarraNavegacion(),
       body: SingleChildScrollView(
         child: Column(
           children: [
@@ -616,7 +614,6 @@ class SecondPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      bottomNavigationBar: const BarraNavegacion(),
       body: SafeArea(
         child: SingleChildScrollView(
           child: Center(
