@@ -6,10 +6,11 @@ import 'package:nexo_application/users_page.dart';
 import 'model/user_repository.dart';
 import 'model/user.dart';
 import 'register_screen.dart';
-import 'contador.dart';
+import 'spin_timer.dart';
+import 'sensor_spin.dart';
 
 
-const Color kVerde = Color.fromRGBO(4, 212, 21, 1);
+const Color kVerde = Color.fromRGBO(56, 136, 62, 1);
 const Color kVerdeTema = Color.fromARGB(255, 20, 183, 36);
 
 
@@ -35,7 +36,7 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+        return MaterialApp(
       title: 'Nexo Demo',
       theme: ThemeData(
         elevatedButtonTheme: ElevatedButtonThemeData(
@@ -574,11 +575,6 @@ class _HomePageState extends State<HomePage> {
               ),
             ),
 
-            Padding(
-              padding: EdgeInsets.all(24.0),
-              child: FiguraGiratoria(),
-            ),
-
             AnimatedContainer(
               duration: const Duration(milliseconds: 230),
               curve: Curves.linear,
@@ -588,6 +584,21 @@ class _HomePageState extends State<HomePage> {
                 width: 200,
                 height: 200,
               ),
+            ),
+
+            ElevatedButton(
+              onPressed: () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const SpinTimer()),
+              ),
+              child: const Text('Spin + Timer'),
+            ),
+            ElevatedButton(
+              onPressed: () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const SensorSpin()),
+              ),
+              child: const Text('SensorSpin'),
             ),
 
             Stack(
