@@ -1,6 +1,6 @@
-import 'dart:async';
 import 'package:flutter/material.dart';
 import 'ovalo.dart';
+import 'spin_timer_service.dart';
 
 class SpinTimer extends StatefulWidget {
   const SpinTimer({super.key});
@@ -10,59 +10,37 @@ class SpinTimer extends StatefulWidget {
 }
 
 class _SpinTimerState extends State<SpinTimer> {
-  double _angulo = 0; // radianes
-  int _ticks = 0;
-  bool _activo = false;
-  Timer? _timer;
-
   @override
   void initState() {
     super.initState();
-    _iniciar();
+    WidgetsBinding.instance.addPostFrameCallback((_) => spinTimer.iniciar());
   }
-
-  void _iniciar() {
-    _timer = Timer.periodic(const Duration(milliseconds: 50), (_) {
-      setState(() {
-        _angulo += 0.1; // cada tick gira 0.1 rad
-        _ticks++;
-      });
-    });
-    _activo = true;
-  }
-
-  void _alternar() {
-    if (_activo) {
-      _timer?.cancel();
-      setState(() => _activo = false);
-    } else {
-      setState(() => _iniciar());
-    }
-  }
-
-  @override
-  void dispose() {
-    _timer?.cancel(); // como un break..... evita seguir corriendo al salir de la pantalla
-    super.dispose();
-  }
-
+  
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Spin + Timer')),
       body: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Transform.rotate(angle: _angulo, child: const Ovalo()),
-            const SizedBox(height: 24),
-            Text('Ticks: $_ticks'),
-            const SizedBox(height: 16),
-            ElevatedButton(
-              onPressed: _alternar,
-              child: Text(_activo ? 'Detener' : 'Iniciar'),
-            ),
-          ],
+        child: ListenableBuilder(
+          listenable: spinTimer,
+          builder: (context, _) => Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Transform.rotate(angle: spinTimer.angulo, child: const Ovalo()),
+              const SizedBox(height: 24),
+              Text('Ticks: ${spinTimer.ticks}'),
+              const SizedBox(height: 16),
+              ElevatedButton(
+                onPressed:
+                    spinTimer.activo ? spinTimer.detener : spinTimer.iniciar,
+                child: Text(spinTimer.activo ? 'Detener' : 'Iniciar'),
+              ),
+              TextButton(
+                onPressed: spinTimer.reiniciar,
+                child: const Text('Reiniciar'),
+              ),
+            ],
+          ),
         ),
       ),
     );

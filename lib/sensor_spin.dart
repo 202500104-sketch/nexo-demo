@@ -60,7 +60,7 @@ class _SensorSpinState extends State<SensorSpin> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            // arrastrar sirve para probar en Windows, sin giroscopio
+            // con esto puede arrastrar la cosa desde windows
             GestureDetector(
               onHorizontalDragUpdate: (d) {
                 setState(() {

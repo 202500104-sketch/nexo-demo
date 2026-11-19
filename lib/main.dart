@@ -9,7 +9,6 @@ import 'register_screen.dart';
 import 'spin_timer.dart';
 import 'sensor_spin.dart';
 
-
 const Color kVerde = Color.fromRGBO(56, 136, 62, 1);
 const Color kVerdeTema = Color.fromARGB(255, 20, 183, 36);
 
@@ -616,9 +615,9 @@ class _HomePageState extends State<HomePage> {
   }
 }
 
-// ---------------------------------------------------------------------------
+// ------------------------------------------------------
 // SEGUNDA PÁGINA
-// ---------------------------------------------------------------------------
+// ------------------------------------------------------
 class SecondPage extends StatelessWidget {
   const SecondPage({super.key});
 
