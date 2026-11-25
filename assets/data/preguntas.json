@@ -1,0 +1,90 @@
+{
+  "Desarrollo de software": [
+    {
+      "pregunta": "¿Qué es la programación orientada a objetos y cuáles son sus pilares?",
+      "palabras": ["clase", "objeto", "herencia", "encapsulamiento", "polimorfismo", "abstracción"]
+    },
+    {
+      "pregunta": "¿Cuál es la diferencia entre una clase abstracta y una interfaz?",
+      "palabras": ["abstracta", "interfaz", "implementar", "heredar", "métodos", "contrato"]
+    },
+    {
+      "pregunta": "¿Qué es el control de versiones y por qué se usa Git?",
+      "palabras": ["versiones", "historial", "rama", "commit", "colaborar", "repositorio"]
+    },
+    {
+      "pregunta": "Explica qué son las pruebas unitarias y por qué importan.",
+      "palabras": ["prueba", "unidad", "función", "errores", "automatizar", "calidad"]
+    },
+    {
+      "pregunta": "¿Qué significa el principio DRY, o \"no te repitas\"?",
+      "palabras": ["repetir", "código", "reutilizar", "función", "mantener", "duplicado"]
+    }
+  ],
+  "Bases de datos": [
+    {
+      "pregunta": "¿Qué es una llave primaria y para qué sirve?",
+      "palabras": ["único", "identifica", "registro", "tabla", "nulo", "clave"]
+    },
+    {
+      "pregunta": "Explica la diferencia entre bases de datos SQL y NoSQL.",
+      "palabras": ["relacional", "tablas", "documentos", "esquema", "escalar", "flexible"]
+    },
+    {
+      "pregunta": "¿Qué es la normalización y por qué se aplica?",
+      "palabras": ["redundancia", "tablas", "formas normales", "dependencia", "integridad", "duplicados"]
+    },
+    {
+      "pregunta": "¿Cuál es la diferencia entre INNER JOIN y LEFT JOIN?",
+      "palabras": ["coincidencia", "tablas", "izquierda", "nulos", "registros", "combinar"]
+    },
+    {
+      "pregunta": "¿Qué es una transacción y qué significa ACID?",
+      "palabras": ["atomicidad", "consistencia", "aislamiento", "durabilidad", "commit", "rollback"]
+    }
+  ],
+  "Redes y ciberseguridad": [
+    {
+      "pregunta": "¿Qué diferencia hay entre el modelo OSI y TCP/IP?",
+      "palabras": ["capas", "siete", "cuatro", "transporte", "red", "aplicación"]
+    },
+    {
+      "pregunta": "¿Qué es una ACL y cómo se usa en un router?",
+      "palabras": ["lista", "control", "acceso", "permitir", "denegar", "paquetes"]
+    },
+    {
+      "pregunta": "Explica el cifrado simétrico y el asimétrico.",
+      "palabras": ["clave", "pública", "privada", "simétrico", "asimétrico", "datos"]
+    },
+    {
+      "pregunta": "¿Qué es una inyección SQL y cómo se previene?",
+      "palabras": ["consulta", "parámetros", "validar", "datos", "sanitizar", "preparadas"]
+    },
+    {
+      "pregunta": "¿Por qué se guarda el hash de una contraseña y se usa una sal (salt)?",
+      "palabras": ["hash", "irreversible", "sal", "contraseña", "rainbow", "almacenar"]
+    }
+  ],
+  "Habilidades blandas": [
+    {
+      "pregunta": "Cuéntame sobre ti y por qué te interesa esta posición.",
+      "palabras": ["experiencia", "estudios", "habilidades", "interés", "objetivo", "equipo"]
+    },
+    {
+      "pregunta": "Describe una situación en la que resolviste un conflicto en equipo.",
+      "palabras": ["comunicación", "escuchar", "acuerdo", "equipo", "solución", "respeto"]
+    },
+    {
+      "pregunta": "¿Cuáles son tus fortalezas y tus áreas de mejora?",
+      "palabras": ["fortaleza", "mejorar", "aprender", "ejemplo", "trabajo", "crecer"]
+    },
+    {
+      "pregunta": "¿Cómo manejas la presión y los plazos de entrega?",
+      "palabras": ["priorizar", "organizar", "tiempo", "planificar", "calma", "comunicar"]
+    },
+    {
+      "pregunta": "¿Dónde te ves en cinco años?",
+      "palabras": ["crecer", "metas", "aprender", "profesional", "desarrollo", "aportar"]
+    }
+  ]
+}
