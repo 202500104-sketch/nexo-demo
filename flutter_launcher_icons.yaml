@@ -1,0 +1,9 @@
+flutter_launcher_icons:
+  image_path: "assets/img/NexoLogo.png"
+  android: true
+  ios: true
+  remove_alpha_ios: true
+  windows:
+    generate: true
+    image_path: "assets/img/NexoLogo.png"
+    icon_size: 48
