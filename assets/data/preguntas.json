@@ -86,5 +86,142 @@
       "pregunta": "¿Dónde te ves en cinco años?",
       "palabras": ["crecer", "metas", "aprender", "profesional", "desarrollo", "aportar"]
     }
+  ],
+  
+  "Flutter y desarrollo móvil": [
+    {
+      "pregunta": "¿Qué es un widget en Flutter y qué diferencia hay entre StatelessWidget y StatefulWidget?",
+      "palabras": ["widget", "stateless", "stateful", "estado", "setState", "interfaz"]
+    },
+    {
+      "pregunta": "¿Para qué sirve setState y qué ocurre cuando se llama?",
+      "palabras": ["estado", "reconstru", "build", "interfaz", "actualiza", "widget"]
+    },
+    {
+      "pregunta": "Explica cómo funcionan Future, async y await en Dart.",
+      "palabras": ["asincron", "future", "await", "esperar", "hilo", "resultado"]
+    },
+    {
+      "pregunta": "¿Qué es el árbol de widgets y qué ventaja da el hot reload?",
+      "palabras": ["árbol", "widget", "hot reload", "código", "estado", "rápido"]
+    },
+    {
+      "pregunta": "¿Cómo manejarías la navegación entre pantallas en Flutter?",
+      "palabras": ["navigator", "push", "pop", "ruta", "pantalla", "pila"]
+    },
+    {
+      "pregunta": "¿Qué opciones hay para guardar datos de forma local en una app móvil?",
+      "palabras": ["sqlite", "archivo", "preferences", "local", "persist", "json"]
+    },
+    {
+      "pregunta": "¿Para qué sirve el archivo pubspec.yaml?",
+      "palabras": ["dependencias", "paquetes", "assets", "versión", "configuración", "fuentes"]
+    },
+    {
+      "pregunta": "¿Cómo adaptas una interfaz a distintos tamaños de pantalla?",
+      "palabras": ["responsiv", "layout", "mediaquery", "flexible", "expanded", "adapt"]
+    }
+  ],
+  "UX/UI y usabilidad": [
+    {
+      "pregunta": "¿Qué diferencia hay entre UX y UI?",
+      "palabras": ["experiencia", "interfaz", "usuario", "visual", "interacción", "usabilidad"]
+    },
+    {
+      "pregunta": "Menciona algunas heurísticas de usabilidad de Nielsen.",
+      "palabras": ["visibilidad", "estado", "consistencia", "error", "control", "prevenci"]
+    },
+    {
+      "pregunta": "¿Qué es el diseño centrado en el usuario?",
+      "palabras": ["usuario", "necesidades", "investigación", "prueba", "iterativ", "empatía"]
+    },
+    {
+      "pregunta": "¿Qué es un prototipo y qué diferencia hay entre baja y alta fidelidad?",
+      "palabras": ["prototipo", "fidelidad", "boceto", "interactivo", "validar", "figma"]
+    },
+    {
+      "pregunta": "¿Qué es la accesibilidad en una interfaz y cómo se aplica?",
+      "palabras": ["accesib", "contraste", "texto", "lector", "tamaño", "todos"]
+    },
+    {
+      "pregunta": "¿Cómo se realiza una prueba de usabilidad?",
+      "palabras": ["usuarios", "tareas", "observar", "métricas", "problemas", "mejoras"]
+    },
+    {
+      "pregunta": "¿Qué es la jerarquía visual y por qué importa?",
+      "palabras": ["jerarquía", "tamaño", "color", "contraste", "atención", "orden"]
+    },
+    {
+      "pregunta": "¿Qué es un user persona y para qué se utiliza?",
+      "palabras": ["persona", "perfil", "necesidades", "objetivos", "investigación", "diseño"]
+    }
+  ],
+  "Calidad de software": [
+    {
+      "pregunta": "¿Qué es la calidad de software y cómo se mide?",
+      "palabras": ["requisitos", "métricas", "defectos", "norma", "satisfacción", "mantenib"]
+    },
+    {
+      "pregunta": "¿Cuál es la diferencia entre verificación y validación?",
+      "palabras": ["producto", "requisitos", "correctamente", "necesita", "revisiones", "pruebas"]
+    },
+    {
+      "pregunta": "¿Qué niveles de pruebas conoces?",
+      "palabras": ["unitaria", "integración", "sistema", "aceptación", "componentes", "usuario"]
+    },
+    {
+      "pregunta": "¿Qué es una prueba de caja negra y una de caja blanca?",
+      "palabras": ["interno", "código", "entradas", "salidas", "funcional", "estructura"]
+    },
+    {
+      "pregunta": "¿Cómo reportarías un defecto de forma efectiva?",
+      "palabras": ["pasos", "reproducir", "esperado", "obtenido", "evidencia", "severidad"]
+    },
+    {
+      "pregunta": "¿Qué es la integración continua y qué beneficios tiene?",
+      "palabras": ["automat", "compilación", "pruebas", "cambios", "errores", "repositorio"]
+    },
+    {
+      "pregunta": "¿Qué es la deuda técnica?",
+      "palabras": ["atajos", "código", "mantenimiento", "futuro", "refactor", "costo"]
+    },
+    {
+      "pregunta": "¿Qué es una revisión de código y por qué se hace?",
+      "palabras": ["revis", "errores", "equipo", "calidad", "prácticas", "aprender"]
+    }
+  ],
+  "Gestión de proyectos ágiles": [
+    {
+      "pregunta": "¿Qué es Scrum y cuáles son sus roles?",
+      "palabras": ["product owner", "scrum master", "equipo", "sprint", "backlog", "iterativ"]
+    },
+    {
+      "pregunta": "¿Qué es un sprint y qué actividades incluye?",
+      "palabras": ["iteración", "planificación", "reunión", "revisión", "retrospectiva", "incremento"]
+    },
+    {
+      "pregunta": "¿Qué es el backlog del producto y cómo se prioriza?",
+      "palabras": ["historias", "prioridad", "valor", "requisitos", "lista", "product owner"]
+    },
+    {
+      "pregunta": "¿Qué diferencia hay entre las metodologías ágiles y el modelo en cascada?",
+      "palabras": ["cascada", "iterativ", "cambios", "entregas", "fases", "flexib"]
+    },
+    {
+      "pregunta": "¿Cómo repartes tareas y das seguimiento al avance de un equipo?",
+      "palabras": ["tablero", "responsable", "tareas", "avance", "comunicación", "plazos"]
+    },
+    {
+      "pregunta": "¿Qué es un MVP y por qué se usa?",
+      "palabras": ["mínimo", "producto", "viable", "valor", "validar", "usuarios"]
+    },
+    {
+      "pregunta": "¿Cómo manejas los riesgos en un proyecto?",
+      "palabras": ["identificar", "probabilidad", "impacto", "mitigar", "plan", "seguimiento"]
+    },
+    {
+      "pregunta": "¿Para qué sirve una retrospectiva?",
+      "palabras": ["mejora", "equipo", "aprendizajes", "acuerdos", "problemas", "sprint"]
+    }
   ]
 }
