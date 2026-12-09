@@ -28,4 +28,7 @@ jobs:
         with:
           name: nexo-apk
           path: build/app/outputs/flutter-apk/app-release.apk
-          
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
