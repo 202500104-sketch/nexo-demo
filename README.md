@@ -1,4 +1,8 @@
-# nexo_application
+# Nexo (nexo_application)
+<html>
+  <img src="https://github.com/202500104-sketch/nexo-demo/blob/main/assets/img/NexoLogo.png?raw=true" alt="Logo" width="500" height="500" >
+</html>
+
 
 Nexo es una simulador de entrevistas de trabajo multiplataforma hecho con flutter.
 Permite practicar entrevistas por categoría, responder preguntas por texto o voz, y revisar un resumen de la sesión (enfocado en autoevaluación).
