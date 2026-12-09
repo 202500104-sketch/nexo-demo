@@ -28,7 +28,4 @@ jobs:
         with:
           name: nexo-apk
           path: build/app/outputs/flutter-apk/app-release.apk
-
-      -runs:
-          using: 'node24'
-          main: 'main.js'
+          
