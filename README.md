@@ -18,6 +18,8 @@ Nexo ayuda a prepararse para entrevistas laborales en un entorno sin presión re
 
 El puntaje se basa en métricas medibles (completitud, tiempo de respuesta) y en la autoevaluación del usuario.
 
+[![Video demostrativo])](https://www.youtube.com/watch?v=tfjj8R28Ekw)
+
 ## Funcionalidades
 - Inicio de sesión y registro de usuarios (contraseñas con hash bcrypt)
 - Gestión de usuarios (CRUD)
