@@ -16,7 +16,7 @@ Future<void> main() async {
   if (await repo.obtenerPorUsername('admin') == null) {
     await repo.crear(User(
       username: 'admin',
-      passwordHash: BCrypt.hashpw('soygay', BCrypt.gensalt()),
+      passwordHash: BCrypt.hashpw('ohnono', BCrypt.gensalt()),
       rango: 'admin',
     ));
   }
